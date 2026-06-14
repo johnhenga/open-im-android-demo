@@ -44,8 +44,8 @@ android {
 
 dependencies {
     api fileTree(dir: 'libs', include: ['*.jar'])
-    // Local .aar cannot be bundled inside a library .aar; consumers must supply it (see host app).
-    compileOnly fileTree(dir: 'libs', include: ['*.aar'])
+    // EasyWindow via Maven (was a local .aar, which can't be bundled into a published .aar).
+    api 'com.github.getActivity:EasyWindow:10.2'
     //openIM sdk
     api "io.openim:core-sdk:${rootProject.ext.versions.android_sdk_core}"
     api "io.openim:android-sdk:${rootProject.ext.versions.android_sdk}"
@@ -98,8 +98,6 @@ dependencies {
 
     api 'q.rorbin:badgeview:1.1.3'
 
-    api 'com.tencent.bugly:crashreport:latest.release'
-    api 'com.github.MZCretin:AutoUpdateProject:2.0.5'
     api 'com.github.ajalt:timberkt:1.5.1'
 
 }

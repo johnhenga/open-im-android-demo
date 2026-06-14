@@ -15,7 +15,7 @@ afterEvaluate {
                 from components.debug
                 groupId = 'com.csp.chat'
                 artifactId = project.name.toLowerCase()
-                version = '0.1.0'
+                version = '0.1.1'
             }
         }
         repositories {
