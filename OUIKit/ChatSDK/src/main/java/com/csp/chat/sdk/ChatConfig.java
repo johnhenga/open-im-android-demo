@@ -1,4 +1,4 @@
-package io.openim.android.ouicore.sdk;
+package com.csp.chat.sdk;
 
 /**
  * Configuration passed to {@link ChatSDK#init}. The host app supplies the chat-service endpoints

@@ -44,6 +44,8 @@ include ':hostapp'
 
 include ':OUICore'
 project(':OUICore').projectDir = new File(settingsDir, '../OUIKit/OUICore')
+include ':ChatSDK'
+project(':ChatSDK').projectDir = new File(settingsDir, '../OUIKit/ChatSDK')
 include ':OUIConversation'
 project(':OUIConversation').projectDir = new File(settingsDir, '../OUIKit/OUIConversation')
 include ':OUIGroup'

@@ -31,10 +31,8 @@ android {
 }
 
 dependencies {
-    // CSP ChatSDK — resolved from the local Maven repo; POMs pull all transitive deps automatically.
-    implementation 'com.csp.chat:ouiconversation:0.1.1'
-    implementation 'com.csp.chat:ouigroup:0.1.1'
-    implementation 'com.csp.chat:ouicontact:0.1.1'
+    // CSP ChatSDK — single umbrella artifact; its POM pulls all modules + transitive deps.
+    implementation 'com.csp.chat:chatsdk:0.1.1'
 
     // Local .aar the SDK needs at runtime (not on Maven, can't live in a POM) — shipped as a file.
     implementation fileTree(dir: 'libs', include: ['com.oliver.record.aar'])

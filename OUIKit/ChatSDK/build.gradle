@@ -1,0 +1,29 @@
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    namespace 'com.csp.chat.sdk'
+    compileSdk rootProject.ext.androidConfig.compileSdk
+
+    defaultConfig {
+        minSdk rootProject.ext.androidConfig.minSdk
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    // Umbrella: pulls the whole chat experience so consumers add ONE dependency.
+    api project(':OUICore')
+    api project(':OUIConversation')
+    api project(':OUIGroup')
+    api project(':OUIContact')
+    // The facade calls ARouter directly (ARouter is implementation-scoped in OUICore).
+    implementation 'com.alibaba:arouter-api:1.5.2'
+}
+
+apply from: "${rootProject.projectDir}/../OUIKit/csp-publish.gradle"

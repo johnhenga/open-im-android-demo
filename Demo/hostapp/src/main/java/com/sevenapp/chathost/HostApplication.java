@@ -3,8 +3,8 @@ package com.sevenapp.chathost;
 import com.alibaba.android.arouter.launcher.ARouter;
 
 import io.openim.android.ouicore.base.BaseApp;
-import io.openim.android.ouicore.sdk.ChatConfig;
-import io.openim.android.ouicore.sdk.ChatSDK;
+import com.csp.chat.sdk.ChatConfig;
+import com.csp.chat.sdk.ChatSDK;
 
 /**
  * Stand-in for the 7app host application. Extends the SDK's BaseApp (required so BaseApp.inst()

@@ -6,9 +6,9 @@ import android.util.Log;
 
 import androidx.annotation.Nullable;
 
-import io.openim.android.ouicore.sdk.ChatCallback;
-import io.openim.android.ouicore.sdk.ChatConnectionListener;
-import io.openim.android.ouicore.sdk.ChatSDK;
+import com.csp.chat.sdk.ChatCallback;
+import com.csp.chat.sdk.ChatConnectionListener;
+import com.csp.chat.sdk.ChatSDK;
 
 /**
  * Throwaway vertical-slice harness: drives the ChatSDK facade with a mock-CSP token passed via

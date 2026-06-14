@@ -1,4 +1,4 @@
-package io.openim.android.ouicore.sdk;
+package com.csp.chat.sdk;
 
 /**
  * Result callback for ChatSDK async operations.

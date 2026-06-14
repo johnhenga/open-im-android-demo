@@ -21,9 +21,9 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
-import io.openim.android.ouicore.sdk.ChatCallback;
-import io.openim.android.ouicore.sdk.ChatConnectionListener;
-import io.openim.android.ouicore.sdk.ChatSDK;
+import com.csp.chat.sdk.ChatCallback;
+import com.csp.chat.sdk.ChatConnectionListener;
+import com.csp.chat.sdk.ChatSDK;
 
 /**
  * Stand-in host screen / test harness. Two entry modes:

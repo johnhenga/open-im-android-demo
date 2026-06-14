@@ -1,4 +1,4 @@
-package io.openim.android.ouicore.sdk;
+package com.csp.chat.sdk;
 
 /**
  * Connection-state callbacks. On {@link #onTokenExpired()} / {@link #onTokenInvalid(String)} the

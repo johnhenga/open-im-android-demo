@@ -86,6 +86,7 @@ dependencies {
     implementation "com.google.firebase:firebase-analytics" // Optional for FCM
     //--------
     api project(':OUICore')
+    implementation project(':ChatSDK')
     if (!isModule) {
         implementation project(':OUIConversation')
         implementation project(':OUIGroup')
