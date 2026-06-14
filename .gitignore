@@ -8,3 +8,5 @@ build
 .externalNativeBuild
 .cxx
 local.properties
+# Generated local Maven repo from the chatsdk publish (spike); regenerate via :OUICore:publish etc.
+Demo/csp-repo/

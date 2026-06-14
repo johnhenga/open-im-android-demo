@@ -17,6 +17,7 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="tiramisu">
         <meta-data android:name="ScopedStorage" android:value="true" />
+        <activity android:name=".spike.SpikeActivity" android:exported="true" />
         <service
             android:name=".services.MyFirebaseMessagingService"
             android:exported="false" >

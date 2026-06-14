@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+// The SDK persists data with Realm, which is a Gradle plugin -> the consumer app must apply it too.
+apply plugin: 'realm-android'
+
+android {
+    namespace 'com.sevenapp.chathost'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId "com.sevenapp.chathost"
+        minSdk 24
+        targetSdk 32
+        versionCode 1
+        versionName "1.0"
+        multiDexEnabled true
+        ndk { abiFilters 'armeabi-v7a', 'arm64-v8a' }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    // The SDK's UI modules use data binding; the consuming app must enable it so AGP generates
+    // the app-level DataBinderMapperImpl.
+    buildFeatures {
+        dataBinding true
+    }
+}
+
+dependencies {
+    // CSP ChatSDK — resolved from the local Maven repo; POMs pull all transitive deps automatically.
+    implementation 'com.csp.chat:ouiconversation:0.1.0'
+    implementation 'com.csp.chat:ouigroup:0.1.0'
+    implementation 'com.csp.chat:ouicontact:0.1.0'
+
+    // Local .aars the SDK needs at runtime (not on Maven, can't live in a POM) — shipped as files.
+    implementation fileTree(dir: 'libs', include: ['EasyWindow-10.2.aar', 'com.oliver.record.aar'])
+
+    implementation 'androidx.multidex:multidex:2.0.1'
+    // Host app calls ARouter.init() itself, so it declares ARouter directly.
+    implementation 'com.alibaba:arouter-api:1.5.2'
+}

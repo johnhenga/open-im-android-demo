@@ -65,3 +65,5 @@ dependencies {
     implementation 'com.alibaba:arouter-api:1.5.2'
     annotationProcessor 'com.alibaba:arouter-compiler:1.5.2'
 }
+
+apply from: "${rootProject.projectDir}/../OUIKit/csp-publish.gradle"

@@ -43,7 +43,9 @@ android {
 }
 
 dependencies {
-    api fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
+    api fileTree(dir: 'libs', include: ['*.jar'])
+    // Local .aar cannot be bundled inside a library .aar; consumers must supply it (see host app).
+    compileOnly fileTree(dir: 'libs', include: ['*.aar'])
     //openIM sdk
     api "io.openim:core-sdk:${rootProject.ext.versions.android_sdk_core}"
     api "io.openim:android-sdk:${rootProject.ext.versions.android_sdk}"
@@ -101,3 +103,5 @@ dependencies {
     api 'com.github.ajalt:timberkt:1.5.1'
 
 }
+
+apply from: "${rootProject.projectDir}/../OUIKit/csp-publish.gradle"

@@ -1,0 +1,25 @@
+// Shared: publish each OUIKit library to a local Maven repo (csp-repo/) with a generated POM,
+// so a consumer (host app / Deloitte) resolves transitive deps automatically.
+apply plugin: 'maven-publish'
+
+android {
+    publishing {
+        singleVariant('debug') {}
+    }
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            cspMaven(MavenPublication) {
+                from components.debug
+                groupId = 'com.csp.chat'
+                artifactId = project.name.toLowerCase()
+                version = '0.1.0'
+            }
+        }
+        repositories {
+            maven { url = uri("${rootProject.projectDir}/csp-repo") }
+        }
+    }
+}
