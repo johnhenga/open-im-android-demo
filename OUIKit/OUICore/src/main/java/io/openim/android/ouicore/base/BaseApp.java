@@ -59,6 +59,20 @@ public class BaseApp extends Application {
         Easy.delete(cl);
     }
 
+    /**
+     * Composition entry point: initialize the SDK runtime against the host app's OWN Application,
+     * so the host does NOT have to {@code extends BaseApp}. Idempotent; a no-op if the running
+     * Application already is a BaseApp (extend-path). Called by ChatSDK.init(app).
+     */
+    public static void initFrom(Application host) {
+        if (instance != null) return;
+        BaseApp holder = new BaseApp();
+        holder.attachBaseContext(host); // delegate all Context calls to the host app (locale-wrapped)
+        instance = holder;
+        holder.realmInit();
+        holder.activityLifecycleCallback(host);
+    }
+
     private void realmInit() {
         Realm.init(this);
         String realmName = "open_im_db";
@@ -73,10 +87,10 @@ public class BaseApp extends Application {
         super.onCreate();
         instance = this;
         realmInit();
-        activityLifecycleCallback();
+        activityLifecycleCallback(this);
     }
 
-    private void activityLifecycleCallback() {
+    private void activityLifecycleCallback(Application app) {
 //        ProcessLifecycleOwner.get().getLifecycle().addObserver(new DefaultLifecycleObserver() {
 //            @Override
 //            public void onResume(@NonNull LifecycleOwner owner) {
@@ -89,7 +103,7 @@ public class BaseApp extends Application {
 //            }
 //        });
 
-        registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
+        app.registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
             @Override
             public void onActivityCreated(Activity activity, Bundle savedInstanceState) {
             }

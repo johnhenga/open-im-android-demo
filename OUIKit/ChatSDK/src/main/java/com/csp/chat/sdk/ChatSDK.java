@@ -29,8 +29,11 @@ public final class ChatSDK {
 
     private ChatSDK() {}
 
-    /** Configure the SDK. Call once early in Application.onCreate(). Does not connect. */
+    /** Configure the SDK. Call once early in Application.onCreate(). Does not connect.
+     *  The host app does NOT need to extend any SDK class — this sets up the runtime by composition. */
     public static void init(Application app, ChatConfig config) {
+        // Initialize the SDK runtime against the host's own Application (no inheritance required).
+        BaseApp.initFrom(app);
         if (config != null) {
             if (!TextUtils.isEmpty(config.apiUrl))
                 SharedPreferencesUtil.get(app).setCache("IM_API_URL", config.apiUrl);
